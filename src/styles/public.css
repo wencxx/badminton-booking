@@ -1,0 +1,1087 @@
+/* ==========================================================================
+   PUBLIC WEBSITE — Direction: "The sentence is the layout"
+   Palette: Bone (#e5e1d8), Stone (#dad5ca), Green (#456f3a), Chocolate (#2a1d17)
+   Type: Barlow Condensed (700) + Barlow (400/500/600)
+   House rules: no thin rules on marketing blocks, no gradients, no shadows at rest,
+   no eyebrow pills, no icon-topped cards, square corners on imagery (except hero strip).
+   ========================================================================== */
+
+.pub-shell {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.pub-wrap {
+  width: 100%;
+  max-width: calc(var(--max-width) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Quiet top navigation: wordmark + 5 plain links + 1 action button */
+.pub-header {
+  padding-block: 20px;
+}
+
+.pub-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pub-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--step-body);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pub-mark {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pub-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pub-nav a {
+  text-decoration: none;
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--ink);
+  transition: opacity 180ms ease;
+}
+
+.pub-nav a:hover,
+.pub-nav a.active {
+  opacity: 0.7;
+}
+
+.pub-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pub-link-plain {
+  text-decoration: none;
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--ink);
+  transition: opacity 160ms ease;
+}
+
+.pub-link-plain:hover {
+  opacity: 0.72;
+}
+
+/* Buttons: square-cornered, flat, single fill */
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 22px;
+  font-size: var(--step-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 160ms ease;
+  white-space: nowrap;
+}
+
+.pub-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.pub-btn:active {
+  transform: translateY(0);
+}
+
+.pub-btn-dark {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.pub-btn-dark:hover {
+  background: #3d2b22;
+}
+
+.pub-btn-invert {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.pub-btn-invert:hover {
+  background: var(--bg);
+}
+
+.pub-mobile-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   HERO — Sentence with an inline photographic strip
+   ========================================================================== */
+.pub-hero {
+  padding-top: clamp(44px, 8vh, 96px);
+  padding-bottom: clamp(56px, 9vh, 108px);
+}
+
+.pub-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 10.6vw, 10.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 28px);
+  width: 100%;
+}
+
+.pub-hero-word {
+  flex-shrink: 0;
+}
+
+.pub-hero-strip {
+  flex: 1 1 auto;
+  height: 0.74em;
+  min-width: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  position: relative;
+}
+
+.pub-hero-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  animation: shutterReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shutterReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.12);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.pub-hero-foot {
+  margin-top: clamp(32px, 5vh, 52px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: end;
+}
+
+.pub-hero-copy {
+  grid-column: 1 / span 6;
+  margin: 0;
+  font-size: var(--step-lead);
+  line-height: 1.38;
+  color: var(--ink);
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.pub-hero-cta {
+  grid-column: 8 / span 5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   LIVE THING — Interactive Moncton Coach Slot Finder (Atlantic Time)
+   ========================================================================== */
+.pub-live-band {
+  background: var(--surface);
+  padding-block: clamp(48px, 6vw, 72px);
+}
+
+.pub-live-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.pub-live-intro {
+  grid-column: 1 / span 4;
+}
+
+.pub-section-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-head);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.pub-live-desc {
+  margin: 18px 0 0;
+  font-size: var(--step-body);
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+.pub-live-widget {
+  grid-column: 5 / span 8;
+  background: var(--bg);
+  padding: clamp(20px, 2.5vw, 32px);
+}
+
+.pub-live-controls {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pub-field-label {
+  display: block;
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.pub-input,
+.pub-select,
+.pub-textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #c6bfb3; /* taste-skill-ignore */
+  border-radius: 0;
+  padding: 11px 14px;
+  font-size: var(--step-body);
+  color: var(--ink);
+  transition: border-color 160ms ease;
+}
+
+.pub-input:focus,
+.pub-select:focus,
+.pub-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.pub-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.pub-slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.pub-slot-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pub-slot-btn:hover:not(:disabled) .pub-slot-meta {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pub-slot-btn:disabled {
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.pub-slot-time {
+  font-weight: 600;
+  font-size: var(--step-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-slot-meta {
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   SECTION 1: ABOUT — Portrait as Drop Cap (12-col editorial statement)
+   ========================================================================== */
+.pub-section {
+  padding-block: clamp(88px, 11vw, 152px);
+}
+
+.pub-about-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.pub-about-facts {
+  grid-column: 1 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pub-about-facts h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-head);
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.pub-fact-item {
+  font-size: var(--step-small);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.pub-fact-item strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pub-about-prose {
+  grid-column: 4 / span 9;
+}
+
+.pub-dropcap-img {
+  float: left;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin: 4px 24px 12px 0;
+}
+
+.pub-statement {
+  margin: 0 0 24px;
+  font-size: var(--step-lead);
+  line-height: 1.32;
+  font-weight: 400;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.pub-statement-muted {
+  color: #3f3129;
+}
+
+/* ==========================================================================
+   SECTION 2: PROGRAMS & SCHEDULE — Statement, table pushed right + 4:5 photo
+   ========================================================================== */
+.pub-list-head {
+  max-width: 16ch;
+}
+
+.pub-list-layout {
+  margin-top: clamp(40px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: end;
+}
+
+.pub-list-photo-col {
+  grid-column: 1 / span 4;
+}
+
+.pub-list-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.pub-list-caption {
+  margin: 12px 0 0;
+  font-size: var(--step-small);
+  color: var(--ink);
+}
+
+.pub-list-table-col {
+  grid-column: 6 / span 7;
+  align-self: start;
+}
+
+.pub-schedule-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 16px;
+  padding-block: 18px;
+  align-items: baseline;
+  text-decoration: none;
+  transition: background-color 160ms ease, padding-inline 160ms ease;
+}
+
+.pub-schedule-row:hover {
+  background: var(--surface);
+  padding-inline: 12px;
+}
+
+.pub-schedule-group-gap {
+  margin-top: 24px;
+}
+
+.pub-row-kind {
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.pub-row-title {
+  font-size: var(--step-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pub-row-sub {
+  display: block;
+  font-size: var(--step-small);
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.pub-row-right {
+  text-align: right;
+  font-size: var(--step-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pub-row-seats {
+  display: block;
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: #25441e;
+}
+
+.pub-row-seats.full {
+  color: #7c3f08;
+}
+
+/* ==========================================================================
+   SECTION 3: PRICING FIELD — Flat Court-Green Block (One plan as a sentence)
+   ========================================================================== */
+.pub-green-field {
+  background: var(--field-1);
+  color: var(--field-1-ink);
+  padding-block: clamp(88px, 11vw, 148px);
+}
+
+.pub-offer-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-head);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.pub-price-block {
+  display: inline-block;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0 0.16em;
+  line-height: 1;
+}
+
+.pub-offer-foot {
+  margin-top: clamp(40px, 6vw, 68px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: end;
+}
+
+.pub-offer-desc {
+  grid-column: 1 / span 6;
+  margin: 0;
+  font-size: var(--step-lead);
+  line-height: 1.42;
+  color: #ffffff;
+}
+
+.pub-offer-action {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.pub-offer-secondary {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: var(--step-small);
+}
+
+/* ==========================================================================
+   SECTION 4: COACHES & FACILITY SHOWCASE (Asymmetric editorial spread)
+   ========================================================================== */
+.pub-coaches-grid {
+  margin-top: clamp(40px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+}
+
+.pub-coach-feature {
+  grid-column: 1 / span 6;
+}
+
+.pub-coach-feature-img-wrap {
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.pub-coach-feature-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  animation: slowDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes slowDrift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+.pub-coach-list {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.pub-coach-item {
+  padding: 0;
+}
+
+.pub-coach-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.pub-coach-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-lead);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pub-coach-rate {
+  font-size: var(--step-body);
+  font-weight: 600;
+  color: #25441e;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-coach-role {
+  margin: 6px 0 10px;
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pub-coach-bio {
+  margin: 0 0 12px;
+  font-size: var(--step-body);
+  color: var(--ink);
+}
+
+.pub-coach-link {
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   SECTION 5: ACHIEVEMENTS & NEWS — Editorial typographic columns (zero boxes)
+   ========================================================================== */
+.pub-proof-section {
+  background: var(--surface);
+  padding-block: clamp(80px, 10vw, 136px);
+}
+
+.pub-proof-grid {
+  margin-top: clamp(32px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+}
+
+.pub-achievements-col {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pub-news-col {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pub-editorial-item {
+  padding: 0;
+}
+
+.pub-editorial-meta {
+  font-size: var(--step-small);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.pub-editorial-title {
+  margin: 0 0 6px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.pub-editorial-body {
+  margin: 0;
+  font-size: var(--step-body);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SECTION 6: CONTACT BAND — Sentence, square photo, two links
+   ========================================================================== */
+.pub-contact-band {
+  padding-block: clamp(80px, 10vw, 132px);
+}
+
+.pub-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.pub-contact-lead {
+  grid-column: 1 / span 5;
+}
+
+.pub-contact-lead p {
+  margin: 16px 0 0;
+  font-size: var(--step-lead);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.pub-contact-photo-wrap {
+  grid-column: 7 / span 2;
+}
+
+.pub-contact-photo {
+  width: 164px;
+  height: 164px;
+  object-fit: cover;
+}
+
+.pub-contact-links {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pub-contact-links h3 {
+  margin: 0 0 6px;
+  font-size: var(--step-body);
+  font-weight: 600;
+}
+
+.pub-contact-links a {
+  font-size: var(--step-body);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pub-contact-note {
+  margin: 8px 0 0;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   FOOTER — Contact as the headline (full-bleed chocolate ink field)
+   ========================================================================== */
+.pub-footer {
+  margin-top: auto;
+  background: var(--ink);
+  color: #e5e1d8;
+  padding-block: clamp(48px, 6vw, 72px) 36px;
+}
+
+.pub-footer-top {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.pub-footer-notes {
+  grid-column: 1 / span 8;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  font-size: var(--step-small);
+  color: #e5e1d8;
+}
+
+.pub-footer-notes strong {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.pub-footer-top-right {
+  grid-column: 10 / span 3;
+  text-align: right;
+}
+
+.pub-footer-top-right a {
+  color: #e5e1d8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: var(--step-small);
+}
+
+.pub-footer-display {
+  display: block;
+  margin-top: clamp(56px, 8vw, 108px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 6.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.pub-footer-display:hover {
+  color: #c6e0bf;
+}
+
+.pub-footer-meta {
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: var(--step-small);
+  color: #d7d1c6;
+}
+
+.pub-footer-nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pub-footer-nav a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.pub-footer-nav a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   SUB-PAGES (Programs, Coaches, Policies, Contact, Register, Login)
+   ========================================================================== */
+.pub-page-head {
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+
+.pub-page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.pub-page-sub {
+  margin: 16px 0 0;
+  font-size: var(--step-lead);
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.pub-content-band {
+  padding-bottom: clamp(64px, 8vw, 112px);
+}
+
+.pub-two-col {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.pub-panel {
+  background: var(--surface);
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.pub-panel-white {
+  background: #ffffff;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.pub-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pub-form-full {
+  grid-column: 1 / -1;
+}
+
+.pub-alert-err {
+  background: #fcebeb;
+  color: #841c20;
+  padding: 12px 16px;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.pub-alert-ok {
+  background: #e3f4e8;
+  color: #124829;
+  padding: 12px 16px;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+/* Scroll reveal motion (progressive, always visible if reduced motion) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-hero-strip img,
+  .pub-coach-feature-img {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet 768 & Phone 390)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .pub-nav {
+    display: none;
+  }
+  .pub-nav.mobile-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 68px;
+    background: var(--surface);
+    padding: 20px var(--gutter) 28px;
+    gap: 16px;
+    z-index: 40;
+  }
+  .pub-mobile-toggle {
+    display: inline-flex;
+  }
+  .pub-hero-foot,
+  .pub-live-grid,
+  .pub-about-grid,
+  .pub-list-layout,
+  .pub-offer-foot,
+  .pub-coaches-grid,
+  .pub-proof-grid,
+  .pub-contact-grid,
+  .pub-footer-top,
+  .pub-two-col {
+    grid-template-columns: 1fr;
+  }
+  .pub-hero-copy,
+  .pub-hero-cta,
+  .pub-live-intro,
+  .pub-live-widget,
+  .pub-about-facts,
+  .pub-about-prose,
+  .pub-list-photo-col,
+  .pub-list-table-col,
+  .pub-offer-desc,
+  .pub-offer-action,
+  .pub-coach-feature,
+  .pub-coach-list,
+  .pub-achievements-col,
+  .pub-news-col,
+  .pub-contact-lead,
+  .pub-contact-photo-wrap,
+  .pub-contact-links,
+  .pub-footer-notes,
+  .pub-footer-top-right {
+    grid-column: 1 / -1;
+  }
+  .pub-hero-cta,
+  .pub-offer-action,
+  .pub-footer-top-right {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .pub-footer-notes {
+    grid-template-columns: 1fr;
+  }
+  .pub-contact-photo {
+    width: 140px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pub-header-inner {
+    gap: 8px;
+  }
+  .pub-wordmark {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .pub-nav-actions {
+    gap: 6px;
+  }
+  .pub-header .pub-btn {
+    padding: 9px 12px;
+    font-size: 13.5px;
+  }
+  .pub-hero-title {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: clamp(3.4rem, 19vw, 4.75rem);
+    gap: 12px;
+  }
+  .pub-hero-strip {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    flex: none;
+  }
+  .pub-live-controls,
+  .pub-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .pub-schedule-row {
+    grid-template-columns: 1fr auto;
+  }
+  .pub-row-kind {
+    grid-column: 1 / -1;
+    margin-bottom: -10px;
+  }
+  .pub-nav-actions .pub-link-plain {
+    display: none;
+  }
+  .pub-dropcap-img {
+    width: 112px;
+    height: 112px;
+    margin: 4px 16px 8px 0;
+  }
+  .pub-contact-photo {
+    width: 120px;
+    height: 120px;
+  }
+}

@@ -1,0 +1,119 @@
+/* Shared design tokens from direction sheets:
+   - Public site: sentence-as-layout (Bone, green, chocolate) + Barlow Condensed / Barlow
+   - App portals: framed-sheet (warm stone-tinted frame, white inset sheet, court green data hue)
+*/
+:root {
+  /* Public website palette */
+  --bg: #e5e1d8;
+  --surface: #dad5ca;
+  --ink: #2a1d17;
+  --muted: #5d4e45;
+  --accent: #456f3a;
+  --accent-hover: #375a2e;
+  --accent-ink: #ffffff;
+  --field-1: #456f3a;
+  --field-1-ink: #ffffff;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, sans-serif;
+
+  /* Public type scale (5 strict steps) */
+  --step-small: 0.875rem;
+  --step-body: 1.0625rem;
+  --step-lead: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --step-hero: clamp(3.4rem, 10.6vw, 10.2rem);
+
+  /* Layout */
+  --gutter: clamp(16px, 2vw, 28px);
+  --max-width: 1384px;
+
+  /* App portal framed-sheet tokens (brand-tinted low-chroma stone frame + court green) */
+  --app-ground: #f3f2ed;
+  --app-surface: #ffffff;
+  --app-raised: #f8f7f3;
+  --app-active: #e7e5de;
+  --app-border: #e4e2da;
+  --app-rule: #eeece5;
+  --app-control: #cbc8be;
+  --app-text: #1c1816;
+  --app-muted: #5b5550;
+  --app-accent: #456f3a;
+  --app-positive: #1e7b4f;
+  --app-negative: #b8252a;
+  --app-warning: #8f4a0c;
+  --app-chart-1: #456f3a;
+  --app-chart-2: #2f6c8a;
+  --app-chart-3: #9a6814;
+  --pill-positive-bg: #e3f4e8;
+  --pill-positive-ink: #124829;
+  --pill-negative-bg: #fcebeb;
+  --pill-negative-ink: #841c20;
+  --pill-warning-bg: #fef4e2;
+  --pill-warning-ink: #7d4008;
+  --pill-neutral-bg: #eae8e1;
+  --pill-neutral-ink: #36322f;
+  --radius-sheet: 16px;
+  --radius-card: 8px;
+  --radius-control: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
